@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: lewis
+      POSTGRES_PASSWORD: lewis
+      POSTGRES_DB: lewis
+    ports:
+      - "5432:5432"
+    volumes:
+      - lewis_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lewis"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  lewis_pg:

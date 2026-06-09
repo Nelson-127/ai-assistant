@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}AI Lewis{% endblock %}
+{% block body_class %}page-ai{% endblock %}
+
+{% block body %}
+<div class="app-shell ai-shell">
+    <aside class="sidebar ai-sidebar">
+        <header class="sidebar-head">
+            <a href="/" class="back">←</a>
+            <h2>AI Lewis</h2>
+        </header>
+        <p class="ai-tagline">Второй мозг · локально · без облака</p>
+        <div class="ai-settings">
+            <label>Модель</label>
+            <select id="ai-model">
+                <option value="auto" selected>auto (рекомендуется)</option>
+                <option value="qwen3:4b">qwen3:4b — быстрый</option>
+                <option value="qwen3:8b">qwen3:8b — рассуждение</option>
+            </select>
+            <label class="checkbox-row">
+                <input type="checkbox" id="ai-stream"> Потоковый ответ (SSE)
+            </label>
+        </div>
+        <nav class="mini-nav">
+            <a href="/memory">Граф памяти</a>
+            <a href="/messenger">Мессенджер</a>
+            <a href="/admin" id="ai-admin-link" hidden>Админ</a>
+        </nav>
+        <div class="api-hint">
+            <p>API: <code>POST /api/ai/external/chat</code></p>
+            <p>Заголовок: <code>Authorization: Bearer lew_...</code></p>
+            <button class="btn-ghost btn-sm" id="btn-manage-keys">Мои API ключи</button>
+        </div>
+    </aside>
+
+    <main class="chat-pane">
+        <header class="chat-head">
+            <h3>Lewis AI</h3>
+            <span class="status-pill" title="Ответы идут через Ollama на этом компьютере">локально</span>
+            <span class="status-dot online"></span>
+        </header>
+        <div id="ai-messages" class="messages" data-welcome="{{ lewis_welcome | e }}"></div>
+        <footer class="composer">
+            <textarea id="ai-input" rows="1" placeholder="Спроси Lewis..."></textarea>
+            <button id="ai-send" class="btn-primary">→</button>
+        </footer>
+    </main>
+</div>
+
+<div id="modal-keys" class="modal hidden">
+    <div class="modal-content">
+        <h3>API ключи</h3>
+        <div class="key-create">
+            <input id="key-name" placeholder="Название ключа">
+            <button class="btn-primary" id="btn-create-key">Создать</button>
+        </div>
+        <div id="new-key-banner" class="banner hidden"></div>
+        <ul id="keys-list"></ul>
+        <button class="btn-ghost modal-close" data-close="modal-keys">Закрыть</button>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/ai-chat.js"></script>
+{% endblock %}

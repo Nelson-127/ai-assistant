@@ -1,0 +1,228 @@
+.page-memory {
+    overflow: hidden;
+    height: 100vh;
+}
+
+.memory-app {
+    display: grid;
+    grid-template-columns: 260px 1fr 42%;
+    height: 100vh;
+    background: var(--bg);
+}
+
+.memory-sidebar {
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-elevated);
+}
+
+.memory-sidebar-head {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.memory-sidebar-head h2 {
+    flex: 1;
+    font-size: 1rem;
+}
+
+.memory-hint {
+    padding: 0.65rem 1rem;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    line-height: 1.35;
+}
+
+.memory-hint code {
+    color: var(--accent);
+    font-size: 0.68rem;
+}
+
+.memory-tree {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0.5rem 0;
+}
+
+.tree-branch {
+    margin: 0;
+    list-style: none;
+}
+
+.tree-item {
+    padding: 0.45rem 1rem 0.45rem 1.25rem;
+    cursor: pointer;
+    font-size: 0.88rem;
+    border-left: 2px solid transparent;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.tree-item:hover {
+    background: var(--bg-hover);
+}
+
+.tree-item.active {
+    background: var(--bg-hover);
+    border-left-color: var(--accent);
+}
+
+.tree-item .tag {
+    font-size: 0.65rem;
+    opacity: 0.7;
+}
+
+.tree-children {
+    padding-left: 0.85rem;
+}
+
+.memory-mini-nav {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    border-top: 1px solid var(--border);
+}
+
+.memory-editor-pane {
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--border);
+    min-width: 0;
+}
+
+.editor-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border);
+    align-items: center;
+}
+
+.editor-toolbar input[type="text"] {
+    flex: 1;
+    min-width: 140px;
+    padding: 0.45rem 0.65rem;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font: inherit;
+}
+
+.editor-toolbar select {
+    padding: 0.45rem;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 8px;
+    font-size: 0.8rem;
+}
+
+.editor-split {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 0;
+}
+
+#note-body {
+    width: 100%;
+    height: 100%;
+    border: none;
+    resize: none;
+    padding: 1rem;
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    line-height: 1.5;
+    border-right: 1px solid var(--border);
+}
+
+.note-preview {
+    padding: 1rem;
+    overflow-y: auto;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--text-muted);
+}
+
+.note-preview a.wiki-link {
+    color: var(--accent);
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.note-links {
+    padding: 0.5rem 1rem 0.75rem;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+    min-height: 2rem;
+}
+
+.memory-graph-pane {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.graph-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+}
+
+.graph-toolbar span {
+    flex: 1;
+    font-weight: 600;
+}
+
+#memory-canvas {
+    flex: 1;
+    width: 100%;
+    cursor: grab;
+    background: radial-gradient(circle at 50% 40%, #151a28 0%, var(--bg) 70%);
+}
+
+#memory-canvas.linking {
+    cursor: crosshair;
+}
+
+.graph-tip {
+    padding: 0.4rem 1rem;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+}
+
+.btn-sm {
+    padding: 0.35rem 0.65rem;
+    font-size: 0.8rem;
+}
+
+@media (max-width: 1100px) {
+    .memory-app {
+        grid-template-columns: 220px 1fr;
+        grid-template-rows: 1fr 280px;
+    }
+    .memory-graph-pane {
+        grid-column: 1 / -1;
+    }
+    .editor-split {
+        grid-template-columns: 1fr;
+    }
+    .note-preview {
+        display: none;
+    }
+}

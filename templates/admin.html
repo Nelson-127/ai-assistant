@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Админ — Lewis{% endblock %}
+{% block body_class %}page-admin{% endblock %}
+
+{% block body %}
+<div class="admin-layout">
+    <aside class="admin-nav">
+        <a href="/" class="back">← Главная</a>
+        <h2>Админ-панель</h2>
+        <nav>
+            <button class="nav-item active" data-section="dashboard">Дашборд</button>
+            <button class="nav-item" data-section="users">Пользователи</button>
+            <button class="nav-item" data-section="conversations">AI диалоги</button>
+            <button class="nav-item" data-section="memories">Память AI</button>
+            <button class="nav-item" data-section="apikeys">API ключи</button>
+        </nav>
+    </aside>
+
+    <main class="admin-main">
+        <section id="sec-dashboard" class="admin-section">
+            <h1>Дашборд</h1>
+            <div id="stats-grid" class="stats-grid"></div>
+        </section>
+
+        <section id="sec-users" class="admin-section hidden">
+            <h1>Пользователи</h1>
+            <table class="data-table" id="users-table">
+                <thead>
+                    <tr>
+                        <th>ID</th><th>Логин</th><th>Имя</th><th>Роль</th><th>Статус</th><th></th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+
+        <section id="sec-conversations" class="admin-section hidden">
+            <h1>AI диалоги</h1>
+            <div id="conversations-list" class="log-list"></div>
+        </section>
+
+        <section id="sec-memories" class="admin-section hidden">
+            <h1>Память AI</h1>
+            <div class="inline-form">
+                <input id="new-memory" placeholder="Новый факт о пользователе...">
+                <input id="new-memory-user" type="number" placeholder="User ID" min="1">
+                <select id="new-memory-category">
+                    <option value="fact">fact</option>
+                    <option value="preference">preference</option>
+                    <option value="goal">goal</option>
+                    <option value="project">project</option>
+                </select>
+                <button class="btn-primary" id="btn-add-memory">Добавить</button>
+            </div>
+            <ul id="memories-list" class="simple-list"></ul>
+        </section>
+
+        <section id="sec-apikeys" class="admin-section hidden">
+            <h1>API ключи</h1>
+            <div class="inline-form">
+                <input id="admin-key-name" placeholder="Название">
+                <input id="admin-key-user" placeholder="ID пользователя (пусто = вы)">
+                <button class="btn-primary" id="btn-admin-create-key">Создать</button>
+            </div>
+            <div id="admin-new-key" class="banner hidden"></div>
+            <table class="data-table" id="apikeys-table">
+                <thead>
+                    <tr>
+                        <th>ID</th><th>Имя</th><th>Префикс</th><th>Пользователь</th><th>Scopes</th><th></th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+    </main>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/admin.js"></script>
+{% endblock %}

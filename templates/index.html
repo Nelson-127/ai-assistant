@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Lewis — Главная{% endblock %}
+{% block body_class %}page-home{% endblock %}
+
+{% block body %}
+<header class="top-nav">
+    <div class="brand">Lewis</div>
+    <nav class="nav-links" id="nav-auth">
+        <a href="/login">Войти</a>
+    </nav>
+</header>
+
+<main class="hero">
+    <h1>Платформа Lewis</h1>
+    <p class="subtitle">Ваш второй мозг: мессенджер, AI Lewis и админка — локально, без облака</p>
+    <div class="cards">
+        <a class="card" href="/messenger">
+            <span class="card-icon">💬</span>
+            <h2>Мессенджер</h2>
+            <p>Личные и групповые чаты в реальном времени</p>
+        </a>
+        <a class="card" href="/ai">
+            <span class="card-icon">🤖</span>
+            <h2>AI Lewis</h2>
+            <p>Память о вас, история, работа без интернета (Ollama)</p>
+        </a>
+        <a class="card" href="/memory">
+            <span class="card-icon">🧠</span>
+            <h2>Граф памяти</h2>
+            <p>Заметки, ветки и связи — как Obsidian</p>
+        </a>
+        <a class="card card-admin" href="/admin" id="admin-card" hidden>
+            <span class="card-icon">⚙️</span>
+            <h2>Админ-панель</h2>
+            <p>Пользователи, API, логи AI</p>
+        </a>
+    </div>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const user = LewisAuth.getUser();
+    const nav = document.getElementById("nav-auth");
+    if (user) {
+        nav.innerHTML = `
+            <span class="user-badge">${user.display_name}</span>
+            <a href="/messenger">Чаты</a>
+            <a href="/ai">AI</a>
+            <a href="/memory">Память</a>
+            ${user.role === "admin" ? '<a href="/admin">Админ</a>' : ""}
+            <button class="btn-ghost" onclick="LewisAuth.logout()">Выйти</button>
+        `;
+        if (user.role === "admin") {
+            document.getElementById("admin-card").hidden = false;
+        }
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Мессенджер — Lewis{% endblock %}
+{% block body_class %}page-messenger{% endblock %}
+
+{% block body %}
+<div class="app-shell" id="messenger-app">
+    <aside class="sidebar">
+        <header class="sidebar-head">
+            <a href="/" class="back">←</a>
+            <h2>Чаты</h2>
+            <button class="btn-icon" id="btn-new-chat" title="Новый чат">+</button>
+        </header>
+        <div class="search-box">
+            <input id="search-users" placeholder="Найти пользователя...">
+        </div>
+        <ul id="room-list" class="room-list"></ul>
+    </aside>
+
+    <main class="chat-pane">
+        <div id="chat-empty" class="empty-state">
+            <p>Выберите чат или начните новый диалог</p>
+        </div>
+        <div id="chat-active" class="chat-active hidden">
+            <header class="chat-head">
+                <h3 id="chat-title">—</h3>
+                <span id="chat-meta"></span>
+            </header>
+            <div id="messages" class="messages"></div>
+            <footer class="composer">
+                <textarea id="message-input" rows="1" placeholder="Сообщение..."></textarea>
+                <button id="btn-send" class="btn-primary">→</button>
+            </footer>
+        </div>
+    </main>
+</div>
+
+<div id="modal-new-chat" class="modal hidden">
+    <div class="modal-content">
+        <h3>Новый чат</h3>
+        <div class="modal-tabs">
+            <button class="tab active" data-mode="direct">Личный</button>
+            <button class="tab" data-mode="group">Группа</button>
+        </div>
+        <div id="panel-direct">
+            <input id="direct-username" placeholder="Логин пользователя">
+            <button class="btn-primary" id="btn-create-direct">Открыть чат</button>
+        </div>
+        <div id="panel-group" class="hidden">
+            <input id="group-name" placeholder="Название группы">
+            <input id="group-users" placeholder="Логины через запятую">
+            <button class="btn-primary" id="btn-create-group">Создать группу</button>
+        </div>
+        <ul id="user-search-results" class="user-results"></ul>
+        <button class="btn-ghost modal-close" id="modal-close">Закрыть</button>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/messenger.js"></script>
+{% endblock %}
